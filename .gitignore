@@ -1,0 +1,15 @@
+# Private, never commit
+CLAUDE.md
+.claude/
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Unscrubbed logs straight from the lab
+data/raw/
+
+# macOS
+.DS_Store
