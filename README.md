@@ -1,7 +1,5 @@
 # Windows Detection Eval
 
-I am working on a project to flesh out my portfolio and learn and show desirable skills to advance my cybersecurity career. I want you to help me with this. Please be very explicit with your help, including such things as git commands. 
-
 **Can AI write Windows threat detections that actually work?**
 
 This project gives an AI agent a short threat summary, asks it to write a detection rule, then runs that rule against real attack logs to see what it catches and what it misses. My own hand-written rules go through the same tests as the human baseline. 
