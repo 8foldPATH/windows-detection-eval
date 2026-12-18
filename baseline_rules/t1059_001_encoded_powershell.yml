@@ -1,0 +1,37 @@
+title: PowerShell Started With an Encoded Command
+id: 236e16ed-0ff4-4de4-8cc4-752a23dd4f45
+status: experimental
+description: |
+  Detects Windows PowerShell (powershell.exe) or PowerShell 7 (pwsh.exe) started with
+  -EncodedCommand or any shortened form of it (-e, -ec, -en, -enc and so on). Attackers
+  Base64-encode commands to hide them from casual review and to avoid quoting problems when
+  launching from cmd.exe, macros or other tools. OriginalFileName catches renamed copies
+  (for example powershell.exe copied to update.exe). Process creation logs cannot see
+  PowerShell hosted inside another program, because no new process starts.
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_cli:
+    # [\s"]           flag starts after a space, tab or double quote
+    # [-/–—―]{1,2}    hyphen, slash, en dash, em dash or horizontal bar (one or two of them)
+    # (e|ec|...)      every accepted spelling, from -e up to -encodedcommand
+    # [\s"]           flag ends with a space, tab or double quote, so -ExecutionPolicy,
+    #                 -ep and -Encoding do not match
+    CommandLine|re|i: '[\s"][-/–—―]{1,2}(e|ec|en|enc|enco|encod|encode[a-z]*)[\s"]'
+  condition: all of selection_*
+falsepositives:
+  - Management and deployment tools (SCCM/MECM, Intune, Azure Guest Configuration, some installers) that use -EncodedCommand legitimately. Add a filter for their parent processes once normal-activity logs are available.
+level: medium
